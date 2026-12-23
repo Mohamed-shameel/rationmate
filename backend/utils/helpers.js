@@ -46,4 +46,28 @@ async function sendOtpSms(phoneNumber, otp) {
   return message.sid;
 }
 
-module.exports = { sendOtpSms };
+// Read-only startup diagnostic. Keep credentials, phone numbers and
+// exact balances out of logs, including on Twilio API errors.
+async function checkSmsConfiguration() {
+  try {
+    const client = getTwilioClient();
+    const account = client.api.v2010.accounts(process.env.TWILIO_ACCOUNT_SID);
+    const { status, type } = await account.fetch();
+    console.log('Twilio account', status, type);
+    const [balance, numbers] = await Promise.allSettled([
+      account.balance.fetch(),
+      client.incomingPhoneNumbers.list({
+        phoneNumber: process.env.TWILIO_PHONE_NUMBER, limit: 1
+      })
+    ]);
+    console.log('Twilio positive balance', balance.status === 'fulfilled'
+      ? Number(balance.value.balance) > 0 : 'unknown');
+    console.log('Twilio SMS sender available', numbers.status === 'fulfilled'
+      ? Boolean(process.env.TWILIO_PHONE_NUMBER && numbers.value[0]?.capabilities?.sms)
+      : 'unknown');
+  } catch (error) {
+    console.warn('Twilio account check failed', error.status, error.code);
+  }
+}
+
+module.exports = { sendOtpSms, checkSmsConfiguration };

@@ -86,6 +86,9 @@ async function connectDatabase(delay = 5000) {
   await createDefaultShops();
 }
 connectDatabase();
+if (process.env.CHECK_SMS_CONFIG === 'true') {
+  require('./utils/helpers').checkSmsConfiguration();
+}
 
 mongoose.connection.on('disconnected', () => {
   console.warn('⚠️  MongoDB disconnected');

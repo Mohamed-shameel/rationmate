@@ -20,9 +20,9 @@ function showNotification(message, type = 'success') {
   el.textContent = message;
 
   const styles = {
-    success: { bg: '#53d22c', color: '#131712' },
-    error:   { bg: '#ef4444', color: '#ffffff' },
-    warning: { bg: '#f59e0b', color: '#ffffff' },
+    success: { bg: '#087c4c', color: '#ffffff' },
+    error:   { bg: '#be2430', color: '#ffffff' },
+    warning: { bg: '#995100', color: '#ffffff' },
     info:    { bg: '#3b82f6', color: '#ffffff' }
   };
   const s = styles[type] || styles.success;
@@ -74,22 +74,22 @@ async function loadShopList() {
   try {
     const data = await API.getShops();
     if (!data.success || !data.shops.length) {
-      container.innerHTML = `<p class="text-[#a5b6a0] px-4 py-6 text-center">No shops available at the moment.</p>`;
+      container.innerHTML = `<p class="text-[#536886] px-4 py-6 text-center">No shops available at the moment.</p>`;
       return;
     }
 
     container.innerHTML = data.shops.map((shop, i) => `
-      <div class="p-4 shop-item" data-shopid="${shop.shopId}">
-        <div class="flex items-stretch justify-between gap-4 rounded-xl hover:bg-[#1f251d] p-4 transition-colors border border-transparent hover:border-[#2d372a]">
+      <div class="shop-item" data-shopid="${shop.shopId}">
+        <div class="flex items-center justify-between gap-4 rounded-xl hover:bg-[#edf4ff] p-4 transition-colors border border-transparent hover:border-[#d3e2f9]">
           <div class="flex flex-col gap-1 flex-[2_2_0px]">
-            <p class="text-white text-base font-bold leading-tight">${shop.name}</p>
-            <p class="text-[#a5b6a0] text-sm font-normal leading-normal">
+            <p class="text-[#082966] text-base font-bold leading-tight">${shop.name}</p>
+            <p class="text-[#536886] text-sm font-normal leading-normal">
               ${shop.address?.street || ''}, ${shop.address?.city || ''}
             </p>
-            <p class="text-[#53d22c] text-xs font-medium mt-1">Shop ID: ${shop.shopId}</p>
+            <p class="text-[#1560e9] shop-code text-xs font-medium mt-1"> ${shop.shopId}</p>
           </div>
-          <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1 bg-[#1f251d] flex items-center justify-center">
-            <svg class="text-[#42513e] w-12 h-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div class="size-12 rounded-xl bg-[#edf4ff] flex items-center justify-center">
+            <svg class="text-[#607795] w-6 h-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 36V18L24 6L42 18V36C42 37.1 41.1 38 40 38H30V28H18V38H8C6.9 38 6 37.1 6 36Z" fill="currentColor"/>
             </svg>
           </div>
@@ -122,23 +122,23 @@ async function loadUserShopList() {
   try {
     const data = await API.getShops();
     if (!data.success || !data.shops.length) {
-      container.innerHTML = `<p class="text-[#a5b6a0] px-4 py-6 text-center">No shops available.</p>`;
+      container.innerHTML = `<p class="text-[#536886] px-4 py-6 text-center">No shops available.</p>`;
       return;
     }
 
     container.innerHTML = data.shops.map(shop => `
-      <div class="p-3 cursor-pointer user-shop-item rounded-xl hover:bg-[#1f251d] transition-colors border border-transparent hover:border-[#2d372a] flex items-center gap-4"
+      <div class="p-3 cursor-pointer user-shop-item rounded-xl hover:bg-[#edf4ff] transition-colors border border-transparent hover:border-[#d3e2f9] flex items-center gap-4"
            data-shopid="${shop.shopId}">
-        <div class="w-10 h-10 rounded-full bg-[#1f251d] flex items-center justify-center flex-shrink-0">
-          <svg class="w-5 h-5 text-[#53d22c]" fill="currentColor" viewBox="0 0 20 20">
+        <div class="w-10 h-10 rounded-full bg-[#edf4ff] flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-[#1560e9]" fill="currentColor" viewBox="0 0 20 20">
             <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
           </svg>
         </div>
         <div>
-          <p class="text-white text-sm font-bold">${shop.name}</p>
-          <p class="text-[#a5b6a0] text-xs">${shop.address?.street || ''}, ${shop.address?.city || ''}</p>
+          <p class="text-[#082966] text-sm font-bold">${shop.name}</p>
+          <p class="text-[#536886] text-xs">${shop.address?.street || ''}, ${shop.address?.city || ''}</p>
         </div>
-        <svg class="ml-auto text-[#42513e] w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="ml-auto text-[#607795] w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
         </svg>
       </div>
@@ -164,15 +164,15 @@ function stockBadge(qty, unit) {
 
 function buildShopInventoryRow(item) {
   return `
-    <tr class="border-t border-t-[#42513e]" data-product="${item.productName}">
-      <td class="h-[72px] px-4 py-2 w-[250px] text-white text-sm font-medium leading-normal">${item.productName}</td>
-      <td class="h-[72px] px-4 py-2 w-[160px] text-[#a5b6a0] text-sm leading-normal stock-value">${item.currentStock}</td>
+    <tr class="border-t border-t-[#c7d9f5]" data-product="${item.productName}">
+      <td class="h-[72px] px-4 py-2 w-[250px] text-[#082966] text-sm font-medium leading-normal">${item.productName}</td>
+      <td class="h-[72px] px-4 py-2 w-[160px] text-[#536886] text-sm leading-normal stock-value" data-unit="${item.unit}">${item.currentStock}</td>
       <td class="h-[72px] px-4 py-2 w-[180px]">
-        <input type="number" class="update-input w-24 px-2 py-1 rounded-lg bg-[#1f251d] text-white border border-[#42513e] text-sm focus:border-[#53d22c] focus:outline-none" placeholder="New qty" min="0">
+        <input type="number" class="update-input w-24 px-2 py-1 rounded-lg bg-[#edf4ff] text-[#082966] border border-[#c7d9f5] text-sm focus:border-[#1560e9] focus:outline-none" aria-label="New quantity" placeholder="New qty" min="0">
       </td>
       <td class="h-[72px] px-4 py-2 w-[160px]">
         <div class="flex gap-2">
-          <button class="update-btn px-3 py-1 bg-[#53d22c] text-[#131712] rounded-lg text-xs font-bold hover:bg-[#45b82a] transition-colors">Update</button>
+          <button class="update-btn px-3 py-1 bg-[#155de2] text-white rounded-lg text-xs font-bold hover:bg-[#1047ae] transition-colors">Update</button>
           <button class="delete-btn px-3 py-1 rounded-lg text-xs font-bold">Delete</button>
         </div>
       </td>
@@ -182,7 +182,7 @@ function buildShopInventoryRow(item) {
 function renderShopInventory(inventory) {
   const tbody = document.getElementById('productTableBody');
   if (!inventory || inventory.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4" class="text-center text-[#a5b6a0] py-8">No products yet. Add your first product above.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="4" class="text-center text-[#536886] py-8">No products yet. Add your first product above.</td></tr>`;
     return;
   }
   tbody.innerHTML = inventory.map(buildShopInventoryRow).join('');
@@ -204,13 +204,13 @@ async function loadUserInventory(shopId, shopName) {
 
     const inv = data.shop.inventory;
     if (!inv || inv.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="2" class="text-center text-[#a5b6a0] py-8">No inventory data available for this shop.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="2" class="text-center text-[#536886] py-8">No inventory data available for this shop.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = inv.map(item => `
-      <tr class="border-t border-t-[#42513e]">
-        <td class="h-[72px] px-4 py-2 text-white text-sm font-normal">${item.productName}</td>
+      <tr class="border-t border-t-[#c7d9f5]">
+        <td class="h-[72px] px-4 py-2 text-[#082966] text-sm font-normal">${item.productName}</td>
         <td class="h-[72px] px-4 py-2 text-sm font-normal">${stockBadge(item.currentStock, item.unit)}</td>
       </tr>
     `).join('');
@@ -465,8 +465,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('otpInput').disabled = false;
         const verifyBtn = document.getElementById('verifyOtp');
         verifyBtn.disabled = false;
-        verifyBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-[#2d372a]', 'text-white');
-        verifyBtn.classList.add('bg-[#53d22c]', 'text-[#131712]');
+        verifyBtn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-[#e5efff]', 'text-[#082966]');
+        verifyBtn.classList.add('bg-[#155de2]', 'text-white');
 
         const msg = data.otp
           ? `OTP sent! (Dev mode — OTP: ${data.otp})`
@@ -566,8 +566,8 @@ function resetOtpForm() {
   document.getElementById('otpInput').disabled = true;
   const verifyBtn = document.getElementById('verifyOtp');
   verifyBtn.disabled = true;
-  verifyBtn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-[#2d372a]', 'text-white');
-  verifyBtn.classList.remove('bg-[#53d22c]', 'text-[#131712]');
+  verifyBtn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-[#e5efff]', 'text-[#082966]');
+  verifyBtn.classList.remove('bg-[#155de2]', 'text-white');
   state.otpSent = false;
 }
 

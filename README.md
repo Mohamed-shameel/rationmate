@@ -125,6 +125,8 @@ http://localhost:5000
 | Main Street Ration | `SHOP001` | `admin123` |
 | Central Ration Depot | `SHOP002` | `shop123` |
 
+The optional Chennai demo adds SHOP003 through SHOP010 with seven products each. Set `DEMO_SHOP_PASSWORDS` to a JSON object mapping each shop ID to a unique password for one startup, then clear it. Existing shops are skipped. All locations and quantities are illustrative.
+
 > Citizen login requires a real mobile number for OTP via Twilio.
 
 ---

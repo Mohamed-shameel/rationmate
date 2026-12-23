@@ -84,6 +84,13 @@ async function connectDatabase(delay = 5000) {
   }
   console.log('Connected to MongoDB');
   await createDefaultShops();
+  if (process.env.DEMO_SHOP_PASSWORDS) {
+    try {
+      await require('./utils/demoShops')(JSON.parse(process.env.DEMO_SHOP_PASSWORDS));
+    } catch (error) {
+      console.error('Demo shop setup failed', error.name, error.code);
+    }
+  }
 }
 connectDatabase();
 if (process.env.CHECK_SMS_CONFIG === 'true') {

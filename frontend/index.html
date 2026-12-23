@@ -6,12 +6,7 @@
   <meta name="description" content="RationMate — Smart Ration Distribution Management System for shop owners and citizens." />
   <title>RationMate — Smart Ration Distribution</title>
   <!-- Inline SVG favicon — the RationMate leaf mark -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%23131712'/><path d='M24 45.8C19.7 45.8 15.5 44.5 11.9 42.1 8.3 39.7 5.5 36.3 3.9 32.3 2.2 28.4 1.8 24 2.6 19.7 3.5 15.5 5.5 11.6 8.6 8.6 11.6 5.5 15.5 3.5 19.7 2.6 24 1.8 28.4 2.2 32.3 3.9 36.3 5.5 39.7 8.3 42.1 11.9 44.5 15.5 45.8 19.7 45.8 24L24 24Z' fill='%2353d22c'/></svg>" />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='12' fill='%23103992'/><path fill='white' d='M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27'/><path stroke='white' stroke-width='3' stroke-linecap='round' d='M24 22V44'/></svg>" />
 
   <!-- Tailwind CSS (CDN) -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -23,20 +18,19 @@
   <!-- Shown only if JavaScript is disabled -->
   <noscript>
     <div style="
-      position:fixed;inset:0;background:#131712;
+      position:fixed;inset:0;background:#f3f7fc;
       display:flex;flex-direction:column;align-items:center;justify-content:center;
-      font-family:system-ui,sans-serif;color:#fff;text-align:center;padding:2rem;
+      font-family:system-ui,sans-serif;color:#092961;text-align:center;padding:2rem;
     ">
-      <svg style="width:3rem;height:3rem;color:#53d22c;margin-bottom:1rem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="#53d22c"/>
+      <svg style="width:3rem;height:3rem;color:#1560e9;margin-bottom:1rem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
       </svg>
       <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:.5rem">RationMate</h1>
-      <p style="color:#a5b6a0;max-width:360px">JavaScript is required to run this application. Please enable JavaScript in your browser settings and reload the page.</p>
+      <p style="color:#536886;max-width:360px">JavaScript is required to run this application. Please enable JavaScript in your browser settings and reload the page.</p>
     </div>
   </noscript>
   <div
-    class="relative flex size-full min-h-screen flex-col bg-[#131712] group/design-root overflow-x-hidden"
-    style='font-family: Manrope, "Noto Sans", sans-serif;'
+    class="relative flex size-full min-h-screen flex-col bg-[#f3f7fc] group/design-root overflow-x-hidden"
   >
 
     <!-- ══════════════════════════════════════════════════════
@@ -44,41 +38,42 @@
     ══════════════════════════════════════════════════════ -->
     <div id="page1" class="page active">
       <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2d372a] px-10 py-3">
-          <div class="flex items-center gap-3 text-white">
-            <div class="size-5 text-[#53d22c]">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#d3e2f9] px-10 py-3">
+          <div class="flex items-center gap-3 text-[#082966]">
+            <div class="size-5 text-[#1560e9]">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
               </svg>
             </div>
-            <h1 class="text-white text-xl font-bold leading-tight tracking-[-0.015em]">RationMate</h1>
+            <h1 class="text-[#082966] text-xl font-bold leading-tight tracking-[-0.015em]">RationMate</h1>
           </div>
+          <span class="demo-tag">Demo</span>
         </header>
 
         <div class="flex flex-1 items-center justify-center px-6 py-16">
           <div class="flex flex-col items-center gap-8 w-full max-w-sm">
             <div class="text-center">
-              <div class="w-16 h-16 rounded-2xl bg-[#1f251d] border border-[#2d372a] flex items-center justify-center mx-auto mb-4">
-                <div class="size-8 text-[#53d22c]">
+              <div class="w-16 h-16 rounded-2xl bg-[#edf4ff] border border-[#d3e2f9] flex items-center justify-center mx-auto mb-4">
+                <div class="size-8 text-[#1560e9]">
                   <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                    <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
                   </svg>
                 </div>
               </div>
-              <h2 class="text-white text-2xl font-bold mb-2">Welcome to RationMate</h2>
-              <p class="text-[#a5b6a0] text-sm">Your smart ration distribution system</p>
+              <h2 class="text-[#082966] text-2xl font-bold mb-2">Welcome to RationMate</h2>
+              <p class="text-[#536886] text-sm">Check local stock or manage your ration shop.</p>
             </div>
 
             <div class="flex flex-col gap-3 w-full">
               <button id="loginUser"
-                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full h-12 px-5 bg-[#53d22c] text-[#131712] text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#45b82a] transition-colors">
+                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full h-12 px-5 bg-[#155de2] text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#1047ae] transition-colors">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
                 </svg>
                 <span>Login as Citizen</span>
               </button>
               <button id="loginShopOwner"
-                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full h-12 px-5 bg-[#2d372a] text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#3a4637] transition-colors">
+                class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full h-12 px-5 bg-[#e5efff] text-[#082966] text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#d3e6ff] transition-colors">
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/>
                 </svg>
@@ -95,17 +90,17 @@
     ══════════════════════════════════════════════════════ -->
     <div id="page2" class="page">
       <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2d372a] px-10 py-3">
-          <div class="flex items-center gap-3 text-white">
-            <div class="size-5 text-[#53d22c]">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#d3e2f9] px-10 py-3">
+          <div class="flex items-center gap-3 text-[#082966]">
+            <div class="size-5 text-[#1560e9]">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
               </svg>
             </div>
-            <span class="text-white text-lg font-bold">RationMate</span>
+            <span class="text-[#082966] text-lg font-bold">RationMate</span>
           </div>
           <button onclick="showPage('page1')"
-            class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#2d372a] text-white text-sm font-bold hover:bg-[#3a4637] transition-colors">
+            class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold hover:bg-[#d3e6ff] transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -113,36 +108,36 @@
           </button>
         </header>
 
-        <div class="px-6 md:px-40 flex flex-1 justify-center py-5">
+        <div class="px-6 md:px-10 flex flex-1 justify-center py-5">
           <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
             <div class="flex flex-wrap justify-between gap-3 p-4">
               <div>
-                <p class="text-white tracking-tight text-3xl font-bold leading-tight">Select Your Shop</p>
-                <p class="text-[#a5b6a0] text-sm mt-1">Click on your shop to log in</p>
+                <p class="text-[#082966] tracking-tight text-3xl font-bold leading-tight">Select Your Shop</p>
+                <p class="text-[#536886] text-sm mt-1">Choose a demo shop to sign in as its owner.</p>
               </div>
             </div>
 
             <!-- Shop password modal -->
             <div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 confirm-modal" style="display: none;">
-              <div class="bg-[#1f251d] p-8 rounded-2xl border border-[#42513e] max-w-md w-full mx-4 modal-card">
+              <div class="bg-white p-8 rounded-2xl border border-[#c7d9f5] max-w-md w-full mx-4 modal-card">
                 <div class="flex items-center gap-3 mb-2">
-                  <div class="w-9 h-9 rounded-full bg-[#2d372a] flex items-center justify-center">
-                    <svg class="w-5 h-5 text-[#53d22c]" fill="currentColor" viewBox="0 0 20 20">
+                  <div class="w-9 h-9 rounded-full bg-[#e5efff] flex items-center justify-center">
+                    <svg class="w-5 h-5 text-[#1560e9]" fill="currentColor" viewBox="0 0 20 20">
                       <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
                     </svg>
                   </div>
-                  <h3 class="text-white text-xl font-bold">Shop Owner Login</h3>
+                  <h3 class="text-[#082966] text-xl font-bold">Shop Owner Login</h3>
                 </div>
-                <p class="text-[#a5b6a0] text-sm mb-5" id="selectedShopName">Enter your password to access the dashboard</p>
+                <p class="text-[#536886] text-sm mb-5" id="selectedShopName">Enter your password to access the dashboard</p>
                 <input id="shopPassword" type="password" placeholder="Enter shop password"
-                  class="form-input flex w-full rounded-xl text-white focus:outline-none border border-[#42513e] bg-[#131712] focus:border-[#53d22c] h-12 placeholder:text-[#a5b6a0] px-4 text-sm mb-4" />
+                  class="form-input flex w-full rounded-xl text-[#082966] focus:outline-none border border-[#c7d9f5] bg-[#f3f7fc] focus:border-[#1560e9] h-12 placeholder:text-[#536886] px-4 text-sm mb-4" />
                 <div class="flex gap-3">
                   <button id="verifyPassword"
-                    class="flex-1 cursor-pointer flex items-center justify-center rounded-full h-10 px-4 bg-[#53d22c] text-[#131712] text-sm font-bold hover:bg-[#45b82a] transition-colors">
+                    class="flex-1 cursor-pointer flex items-center justify-center rounded-full h-10 px-4 bg-[#155de2] text-white text-sm font-bold hover:bg-[#1047ae] transition-colors">
                     <span class="truncate">Login</span>
                   </button>
                   <button id="cancelPassword"
-                    class="flex-1 cursor-pointer items-center justify-center rounded-full h-10 px-4 bg-[#2d372a] text-white text-sm font-bold hover:bg-[#3a4637] transition-colors">
+                    class="flex-1 cursor-pointer items-center justify-center rounded-full h-10 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold hover:bg-[#d3e6ff] transition-colors">
                     Cancel
                   </button>
                 </div>
@@ -161,19 +156,19 @@
     ══════════════════════════════════════════════════════ -->
     <div id="page3" class="page">
       <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2d372a] px-10 py-3">
-          <div class="flex items-center gap-3 text-white">
-            <div class="size-5 text-[#53d22c]">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#d3e2f9] px-10 py-3">
+          <div class="flex items-center gap-3 text-[#082966]">
+            <div class="size-5 text-[#1560e9]">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
               </svg>
             </div>
-            <span class="text-white text-lg font-bold">RationMate</span>
+            <span class="text-[#082966] text-lg font-bold">RationMate</span>
           </div>
           <div class="flex items-center gap-3">
-            <span class="text-[#a5b6a0] text-sm hidden md:block" id="currentShopName"></span>
+            <span class="text-[#536886] text-sm hidden md:block" id="currentShopName"></span>
             <button id="logoutShopBtn"
-              class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#ef4444] text-white text-sm font-bold hover:bg-[#dc2626] transition-colors">
+              class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#c82e38] text-slate-50 text-sm font-bold hover:bg-[#dc2626] transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
               </svg>
@@ -187,58 +182,58 @@
 
             <div class="flex flex-wrap justify-between gap-3 p-4 pb-2">
               <div>
-                <p class="text-white tracking-tight text-3xl font-bold leading-tight">Inventory Management</p>
-                <p class="text-[#a5b6a0] text-sm mt-1">Manage stock for your ration shop</p>
+                <p class="text-[#082966] tracking-tight text-3xl font-bold leading-tight">Inventory Management</p>
+                <p class="text-[#536886] text-sm mt-1">Manage stock for your ration shop</p>
               </div>
             </div>
 
             <!-- Add new product card -->
-            <div class="mx-4 my-3 rounded-2xl border border-[#2d372a] bg-[#1a211a] p-5">
-              <h3 class="text-white text-base font-bold mb-4 flex items-center gap-2">
-                <svg class="w-5 h-5 text-[#53d22c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="mx-4 my-3 rounded-2xl border border-[#d3e2f9] bg-white p-5">
+              <h3 class="text-[#082966] text-base font-bold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-[#1560e9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
                 </svg>
                 Add New Product
               </h3>
               <div class="flex flex-wrap gap-3 items-end">
                 <div class="flex flex-col gap-1 flex-1 min-w-[180px]">
-                  <label class="text-[#a5b6a0] text-xs font-medium">Product Name</label>
+                  <label class="text-[#536886] text-xs font-medium">Product Name</label>
                   <input id="newProductName" placeholder="e.g. Wheat, Rice, Sugar…"
-                    class="form-input w-full rounded-xl text-white focus:outline-none border border-[#42513e] bg-[#131712] focus:border-[#53d22c] h-11 placeholder:text-[#42513e] px-4 text-sm" />
+                    class="form-input w-full rounded-xl text-[#082966] focus:outline-none border border-[#c7d9f5] bg-[#f3f7fc] focus:border-[#1560e9] h-11 placeholder:text-[#607795] px-4 text-sm" />
                 </div>
                 <div class="flex flex-col gap-1 flex-1 min-w-[140px]">
-                  <label class="text-[#a5b6a0] text-xs font-medium">Quantity (kg / liters)</label>
+                  <label class="text-[#536886] text-xs font-medium">Quantity (kg / liters)</label>
                   <input id="newProductQuantity" type="number" placeholder="e.g. 100" min="0"
-                    class="form-input w-full rounded-xl text-white focus:outline-none border border-[#42513e] bg-[#131712] focus:border-[#53d22c] h-11 placeholder:text-[#42513e] px-4 text-sm" />
+                    class="form-input w-full rounded-xl text-[#082966] focus:outline-none border border-[#c7d9f5] bg-[#f3f7fc] focus:border-[#1560e9] h-11 placeholder:text-[#607795] px-4 text-sm" />
                 </div>
                 <button id="addProduct"
-                  class="flex cursor-pointer items-center justify-center gap-2 rounded-full h-11 px-6 bg-[#53d22c] text-[#131712] text-sm font-bold hover:bg-[#45b82a] transition-colors whitespace-nowrap">
+                  class="flex cursor-pointer items-center justify-center gap-2 rounded-full h-11 px-6 bg-[#155de2] text-white text-sm font-bold hover:bg-[#1047ae] transition-colors whitespace-nowrap">
                   <span class="truncate">Add Product</span>
                 </button>
               </div>
             </div>
 
             <!-- Inventory table -->
-            <h3 class="text-white text-base font-bold px-4 pb-2 pt-4 flex items-center gap-2">
-              <svg class="w-5 h-5 text-[#a5b6a0]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <h3 class="text-[#082966] text-base font-bold px-4 pb-2 pt-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-[#536886]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
               </svg>
               Current Inventory
             </h3>
             <div class="px-4 py-3">
-              <div class="flex overflow-hidden rounded-xl border border-[#42513e] bg-[#131712]">
+              <div class="flex overflow-x-auto rounded-xl border border-[#c7d9f5] bg-[#f3f7fc]">
                 <table class="flex-1 w-full">
                   <thead>
-                    <tr class="bg-[#1f251d]">
-                      <th class="px-4 py-3 text-left text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider w-[35%]">Product</th>
-                      <th class="px-4 py-3 text-left text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider w-[20%]">Stock</th>
-                      <th class="px-4 py-3 text-left text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider w-[25%]">Update</th>
-                      <th class="px-4 py-3 text-left text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider w-[20%]">Actions</th>
+                    <tr class="bg-[#edf4ff]">
+                      <th class="px-4 py-3 text-left text-[#536886] text-xs font-semibold uppercase tracking-wider w-[35%]">Product</th>
+                      <th class="px-4 py-3 text-left text-[#536886] text-xs font-semibold uppercase tracking-wider w-[20%]">Stock</th>
+                      <th class="px-4 py-3 text-left text-[#536886] text-xs font-semibold uppercase tracking-wider w-[25%]">Update</th>
+                      <th class="px-4 py-3 text-left text-[#536886] text-xs font-semibold uppercase tracking-wider w-[20%]">Actions</th>
                     </tr>
                   </thead>
                   <tbody id="productTableBody">
                     <tr>
-                      <td colspan="4" class="text-center text-[#a5b6a0] py-10">Loading inventory…</td>
+                      <td colspan="4" class="text-center text-[#536886] py-10">Loading inventory…</td>
                     </tr>
                   </tbody>
                 </table>
@@ -254,26 +249,26 @@
          Delete Confirmation Modal (shared)
     ══════════════════════════════════════════════════════ -->
     <div id="deleteConfirmModal" class="fixed inset-0 confirm-modal flex items-center justify-center z-50" style="display: none;">
-      <div class="bg-[#1f251d] p-8 rounded-2xl border border-[#42513e] max-w-md w-full mx-4 modal-card">
+      <div class="bg-white p-8 rounded-2xl border border-[#c7d9f5] max-w-md w-full mx-4 modal-card">
         <div class="flex items-center gap-3 mb-4">
           <div class="w-9 h-9 rounded-full bg-red-900/30 flex items-center justify-center">
-            <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="w-5 h-5 text-red-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
             </svg>
           </div>
-          <h3 class="text-white text-xl font-bold">Confirm Deletion</h3>
+          <h3 class="text-[#082966] text-xl font-bold">Confirm Deletion</h3>
         </div>
-        <p class="text-[#a5b6a0] mb-6">
-          Are you sure you want to delete <strong id="deleteProductName" class="text-white"></strong>?
+        <p class="text-[#536886] mb-6">
+          Are you sure you want to delete <strong id="deleteProductName" class="text-[#082966]"></strong>?
           This action cannot be undone.
         </p>
         <div class="flex gap-3">
           <button id="confirmDeleteBtn"
-            class="flex-1 cursor-pointer flex items-center justify-center rounded-full h-10 px-4 bg-[#ef4444] text-white text-sm font-bold hover:bg-[#dc2626] transition-colors">
+            class="flex-1 cursor-pointer flex items-center justify-center rounded-full h-10 px-4 bg-[#c82e38] text-slate-50 text-sm font-bold hover:bg-[#dc2626] transition-colors">
             Delete
           </button>
           <button id="cancelDeleteBtn"
-            class="flex-1 cursor-pointer flex items-center justify-center rounded-full h-10 px-4 bg-[#2d372a] text-white text-sm font-bold hover:bg-[#3a4637] transition-colors">
+            class="flex-1 cursor-pointer flex items-center justify-center rounded-full h-10 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold hover:bg-[#d3e6ff] transition-colors">
             Cancel
           </button>
         </div>
@@ -285,60 +280,60 @@
     ══════════════════════════════════════════════════════ -->
     <div id="page4" class="page">
       <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2d372a] px-10 py-3">
-          <div class="flex items-center gap-3 text-white">
-            <div class="size-5 text-[#53d22c]">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#d3e2f9] px-10 py-3">
+          <div class="flex items-center gap-3 text-[#082966]">
+            <div class="size-5 text-[#1560e9]">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
               </svg>
             </div>
-            <span class="text-white text-lg font-bold">RationMate</span>
+            <span class="text-[#082966] text-lg font-bold">RationMate</span>
           </div>
         </header>
 
         <div class="flex flex-1 items-center justify-center px-6 py-16">
           <div class="flex flex-col gap-6 w-full max-w-sm">
             <div class="text-center">
-              <div class="w-14 h-14 rounded-2xl bg-[#1f251d] border border-[#2d372a] flex items-center justify-center mx-auto mb-4">
-                <svg class="w-7 h-7 text-[#53d22c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div class="w-14 h-14 rounded-2xl bg-[#edf4ff] border border-[#d3e2f9] flex items-center justify-center mx-auto mb-4">
+                <svg class="w-7 h-7 text-[#1560e9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
                 </svg>
               </div>
-              <h2 class="text-white text-2xl font-bold mb-1">Citizen Login</h2>
-              <p class="text-[#a5b6a0] text-sm">We'll send an OTP to your mobile number</p>
+              <h2 class="text-[#082966] text-2xl font-bold mb-1">Citizen Login</h2>
+              <p class="text-[#536886] text-sm">We'll send an OTP to your mobile number</p>
             </div>
 
-            <div class="flex flex-col gap-4 bg-[#1a211a] rounded-2xl border border-[#2d372a] p-6">
+            <div class="flex flex-col gap-4 bg-white rounded-2xl border border-[#d3e2f9] p-6">
               <!-- Phone number -->
               <div class="flex flex-col gap-1">
-                <label class="text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider">Mobile Number</label>
+                <label class="text-[#536886] text-xs font-semibold uppercase tracking-wider">Mobile Number</label>
                 <div class="relative">
-                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#a5b6a0] text-sm font-medium">+91</span>
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#536886] text-sm font-medium">+91</span>
                   <input id="phoneNumber" type="tel" placeholder="9876543210" maxlength="10"
-                    class="form-input w-full rounded-xl text-white focus:outline-none border border-[#42513e] bg-[#131712] focus:border-[#53d22c] h-12 placeholder:text-[#42513e] pl-12 pr-4 text-sm" />
+                    class="form-input w-full rounded-xl text-[#082966] focus:outline-none border border-[#c7d9f5] bg-[#f3f7fc] focus:border-[#1560e9] h-12 placeholder:text-[#607795] pl-12 pr-4 text-sm" />
                 </div>
               </div>
 
               <button id="sendOtp"
-                class="flex w-full cursor-pointer items-center justify-center rounded-full h-11 px-4 bg-[#53d22c] text-[#131712] text-sm font-bold hover:bg-[#45b82a] transition-colors">
+                class="flex w-full cursor-pointer items-center justify-center rounded-full h-11 px-4 bg-[#155de2] text-white text-sm font-bold hover:bg-[#1047ae] transition-colors">
                 <span class="truncate">Send OTP</span>
               </button>
 
               <!-- OTP input — disabled until OTP is sent -->
               <div class="flex flex-col gap-1">
-                <label class="text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider">OTP</label>
+                <label class="text-[#536886] text-xs font-semibold uppercase tracking-wider">OTP</label>
                 <input id="otpInput" type="tel" placeholder="4-digit OTP" maxlength="4" disabled
-                  class="form-input w-full rounded-xl text-white focus:outline-none border border-[#42513e] bg-[#131712] focus:border-[#53d22c] h-12 placeholder:text-[#42513e] px-4 text-sm text-center tracking-[0.4em] font-bold disabled:opacity-40" />
+                  class="form-input w-full rounded-xl text-[#082966] focus:outline-none border border-[#c7d9f5] bg-[#f3f7fc] focus:border-[#1560e9] h-12 placeholder:text-[#607795] px-4 text-sm text-center tracking-[0.4em] font-bold disabled:opacity-40" />
               </div>
 
               <button id="verifyOtp" disabled
-                class="flex w-full cursor-pointer items-center justify-center rounded-full h-11 px-4 bg-[#2d372a] text-white text-sm font-bold opacity-50 cursor-not-allowed transition-colors">
+                class="flex w-full cursor-pointer items-center justify-center rounded-full h-11 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold opacity-50 cursor-not-allowed transition-colors">
                 <span class="truncate">Verify OTP</span>
               </button>
             </div>
 
             <button id="backToHome"
-              class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full h-10 px-4 bg-transparent text-[#a5b6a0] text-sm font-medium hover:text-white transition-colors">
+              class="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full h-10 px-4 bg-transparent text-[#536886] text-sm font-medium hover:text-[#082966] transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
               </svg>
@@ -354,17 +349,17 @@
     ══════════════════════════════════════════════════════ -->
     <div id="page5" class="page">
       <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2d372a] px-10 py-3">
-          <div class="flex items-center gap-3 text-white">
-            <div class="size-5 text-[#53d22c]">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#d3e2f9] px-10 py-3">
+          <div class="flex items-center gap-3 text-[#082966]">
+            <div class="size-5 text-[#1560e9]">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
               </svg>
             </div>
-            <span class="text-white text-lg font-bold">RationMate</span>
+            <span class="text-[#082966] text-lg font-bold">RationMate</span>
           </div>
           <button id="logoutUserBtn"
-            class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#2d372a] text-white text-sm font-bold hover:bg-[#ef4444] transition-colors">
+            class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold hover:bg-[#fee2e2] hover:text-red-800 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
             </svg>
@@ -372,15 +367,15 @@
           </button>
         </header>
 
-        <div class="px-6 md:px-40 flex flex-1 justify-center py-5">
-          <div class="layout-content-container flex flex-col max-w-[600px] flex-1">
+        <div class="px-6 md:px-10 flex flex-1 justify-center py-5">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
             <div class="p-4 pb-2">
-              <p class="text-white tracking-tight text-3xl font-bold leading-tight">Check Stock</p>
-              <p class="text-[#a5b6a0] text-sm mt-1">Select a ration shop near you to view available stock</p>
+              <p class="text-[#082966] tracking-tight text-3xl font-bold leading-tight">Check Stock</p>
+              <p class="text-[#536886] text-sm mt-1">Choose a demo shop to view its inventory.</p>
             </div>
 
             <!-- Dynamic user shop list populated by app.js -->
-            <div id="userShopList" class="p-4 flex flex-col gap-2"></div>
+            <div id="userShopList" class="p-4 grid gap-3"></div>
           </div>
         </div>
       </div>
@@ -391,25 +386,25 @@
     ══════════════════════════════════════════════════════ -->
     <div id="page6" class="page">
       <div class="layout-container flex h-full grow flex-col">
-        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#2d372a] px-10 py-3">
-          <div class="flex items-center gap-3 text-white">
-            <div class="size-5 text-[#53d22c]">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#d3e2f9] px-10 py-3">
+          <div class="flex items-center gap-3 text-[#082966]">
+            <div class="size-5 text-[#1560e9]">
               <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"/>
+                <path fill="currentColor" d="M24 3Q12 15 24 23Q36 15 24 3M6 12Q5 27 21 28Q22 16 6 12M42 12Q43 27 27 28Q26 16 42 12M6 27Q5 41 21 42Q22 30 6 27M42 27Q43 41 27 42Q26 30 42 27"/><path stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 22V44"/>
               </svg>
             </div>
-            <span class="text-white text-lg font-bold">RationMate</span>
+            <span class="text-[#082966] text-lg font-bold">RationMate</span>
           </div>
           <div class="flex items-center gap-3">
             <button id="backToShopSelectBtn"
-              class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#2d372a] text-white text-sm font-bold hover:bg-[#3a4637] transition-colors">
+              class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold hover:bg-[#d3e6ff] transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
               </svg>
               All Shops
             </button>
             <button id="logoutUserBtn2"
-              class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#2d372a] text-white text-sm font-bold hover:bg-[#ef4444] transition-colors">
+              class="flex cursor-pointer items-center gap-2 rounded-full h-9 px-4 bg-[#e5efff] text-[#082966] text-sm font-bold hover:bg-[#fee2e2] hover:text-red-800 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
               </svg>
@@ -418,26 +413,26 @@
           </div>
         </header>
 
-        <div class="px-6 md:px-40 flex flex-1 justify-center py-5">
+        <div class="px-6 md:px-10 flex flex-1 justify-center py-5">
           <div class="layout-content-container flex flex-col max-w-[700px] flex-1">
             <div class="p-4 pb-2">
-              <p class="text-[#53d22c] text-xs font-semibold uppercase tracking-wider mb-1">Available Stock</p>
-              <p class="text-white tracking-tight text-3xl font-bold leading-tight" id="userInventoryShopName">Shop Name</p>
-              <p class="text-[#a5b6a0] text-sm mt-1">Real-time stock levels from the ration shop</p>
+              <p class="text-[#1560e9] text-xs font-semibold uppercase tracking-wider mb-1">Available Stock</p>
+              <p class="text-[#082966] tracking-tight text-3xl font-bold leading-tight" id="userInventoryShopName">Shop Name</p>
+              <p class="text-[#536886] text-sm mt-1">Real-time stock levels from the ration shop</p>
             </div>
 
             <div class="px-4 py-3">
-              <div class="flex overflow-hidden rounded-xl border border-[#42513e] bg-[#131712]">
+              <div class="flex overflow-x-auto rounded-xl border border-[#c7d9f5] bg-[#f3f7fc]">
                 <table class="flex-1 w-full">
                   <thead>
-                    <tr class="bg-[#1f251d]">
-                      <th class="px-4 py-3 text-left text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider w-1/2">Product</th>
-                      <th class="px-4 py-3 text-left text-[#a5b6a0] text-xs font-semibold uppercase tracking-wider w-1/2">Availability</th>
+                    <tr class="bg-[#edf4ff]">
+                      <th class="px-4 py-3 text-left text-[#536886] text-xs font-semibold uppercase tracking-wider w-1/2">Product</th>
+                      <th class="px-4 py-3 text-left text-[#536886] text-xs font-semibold uppercase tracking-wider w-1/2">Availability</th>
                     </tr>
                   </thead>
                   <tbody id="userInventoryTable">
                     <tr>
-                      <td colspan="2" class="text-center text-[#a5b6a0] py-10">Loading…</td>
+                      <td colspan="2" class="text-center text-[#536886] py-10">Loading…</td>
                     </tr>
                   </tbody>
                 </table>
@@ -446,7 +441,7 @@
 
             <!-- Legend -->
             <div class="px-4 pb-4 flex items-center gap-4 flex-wrap">
-              <span class="text-[#a5b6a0] text-xs">Legend:</span>
+              <span class="text-[#536886] text-xs">Legend:</span>
               <span class="stock-badge stock-high text-xs">Available</span>
               <span class="stock-badge stock-low text-xs">Low stock (below 20)</span>
               <span class="stock-badge stock-empty text-xs">Out of stock</span>

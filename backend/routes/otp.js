@@ -1,3 +1,4 @@
+const { randomInt } = require('node:crypto');
 const express = require('express');
 const OTP = require('../models/OTP');
 const { sendOtpSms } = require('../utils/helpers');
@@ -18,7 +19,7 @@ router.post('/send', async (req, res) => {
     }
 
     // Generate a 4-digit OTP
-    const otp = Math.floor(1000 + Math.random() * 9000).toString();
+    const otp = randomInt(1000, 10000).toString();
 
     // Delete any existing OTPs for this phone number
     await OTP.deleteMany({ phoneNumber });
@@ -32,21 +33,19 @@ router.post('/send', async (req, res) => {
 
     // Send SMS via Twilio
     try {
-      const sid = await sendOtpSms(phoneNumber, otp);
-      console.log(`📱 OTP SMS sent to +91${phoneNumber} — SID: ${sid}`);
+      await sendOtpSms(phoneNumber, otp);
+      console.log('OTP accepted by Twilio');
     } catch (smsError) {
-      console.error('❌ Twilio SMS error:', {
-        code: smsError.code,
-        status: smsError.status,
-        message: smsError.message,
-        moreInfo: smsError.moreInfo
-      });
+      console.error('Twilio SMS error', smsError.code, smsError.status);
       // In development, fall through and still return the OTP
       if (process.env.NODE_ENV !== 'development') {
         await OTP.deleteMany({ phoneNumber, otp });
-        return res.status(500).json({
+        const trialRestriction = Number(smsError.code) === 21608;
+        return res.status(trialRestriction ? 403 : 502).json({
           success: false,
-          message: 'Failed to send OTP SMS. Please try again.'
+          message: trialRestriction
+            ? 'This demo can send SMS only to numbers verified in the Twilio trial account.'
+            : 'Failed to send OTP SMS. Please try again.'
         });
       }
       console.warn('⚠️  Running in development mode — OTP returned in response despite SMS failure.');

@@ -35,9 +35,15 @@ router.post('/send', async (req, res) => {
       const sid = await sendOtpSms(phoneNumber, otp);
       console.log(`📱 OTP SMS sent to +91${phoneNumber} — SID: ${sid}`);
     } catch (smsError) {
-      console.error('❌ Twilio SMS error:', smsError.message);
+      console.error('❌ Twilio SMS error:', {
+        code: smsError.code,
+        status: smsError.status,
+        message: smsError.message,
+        moreInfo: smsError.moreInfo
+      });
       // In development, fall through and still return the OTP
       if (process.env.NODE_ENV !== 'development') {
+        await OTP.deleteMany({ phoneNumber, otp });
         return res.status(500).json({
           success: false,
           message: 'Failed to send OTP SMS. Please try again.'

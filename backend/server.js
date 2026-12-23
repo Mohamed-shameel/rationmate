@@ -1,6 +1,10 @@
 const dns = require('dns');
 dns.setDefaultResultOrder('ipv4first');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+require('dotenv').config();
+
+if (process.env.NODE_ENV !== 'production') {
+  dns.setServers(['8.8.8.8', '8.8.4.4']);
+}
 
 const express = require('express');
 const mongoose = require('mongoose');
@@ -8,10 +12,13 @@ const cors = require('cors');
 const helmet = require('helmet');
 const path = require('path');
 const rateLimit = require('express-rate-limit');
-require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Render (and most PaaS hosts) sit behind a reverse proxy.
+// Required so express-rate-limit reads the real client IP from X-Forwarded-For.
+app.set('trust proxy', 1);
 
 // ─── CORS Configuration ─────────────────────────────────────────────────────
 // In production, restrict origins; in development, allow everything.
@@ -57,24 +64,49 @@ const otpLimiter = rateLimit({
 });
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
-    console.log('✅ Connected to MongoDB');
-    createDefaultShops(); // Create sample shops
-  })
-  .catch(err => {
-    console.error('❌ MongoDB connection error:', err);
-    console.log('Make sure MongoDB is running!');
-  });
+if (!process.env.MONGODB_URI) {
+  console.error('❌ MONGODB_URI is not set in environment variables');
+} else {
+  mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
+    .then(() => {
+      console.log('✅ Connected to MongoDB');
+      createDefaultShops(); // Create sample shops
+    })
+    .catch(err => {
+      console.error('❌ MongoDB connection error:', err.message);
+      console.log('Verify your MONGODB_URI, Atlas cluster status (not paused/deleted), and Network Access allowlist.');
+    });
+}
+
+mongoose.connection.on('disconnected', () => {
+  console.warn('⚠️  MongoDB disconnected');
+});
+
+// Fail fast with 503 instead of hanging for 10s when MongoDB is unavailable
+function requireDb(req, res, next) {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      success: false,
+      message: 'Database is currently unavailable. Please try again later.'
+    });
+  }
+  next();
+}
 
 // Routes (these handle different URLs)
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/shops', require('./routes/shops'));
-app.use('/api/otp', otpLimiter, require('./routes/otp'));
+app.use('/api/auth', requireDb, require('./routes/auth'));
+app.use('/api/shops', requireDb, require('./routes/shops'));
+app.use('/api/otp', otpLimiter, requireDb, require('./routes/otp'));
 
-// Test endpoint to make sure server is working
+// Test endpoint to make sure server and database status are visible
 app.get('/api/test', (req, res) => {
-  res.json({ message: 'Backend is working! 🎉' });
+  const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+  const state = mongoose.connection.readyState;
+  res.json({
+    message: 'Backend is working! 🎉',
+    database: dbStates[state] || 'unknown',
+    dbConnected: state === 1
+  });
 });
 
 // ─── SPA Catch-All ───────────────────────────────────────────────────────────

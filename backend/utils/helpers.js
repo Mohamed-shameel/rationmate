@@ -28,13 +28,18 @@ function getTwilioClient() {
  */
 async function sendOtpSms(phoneNumber, otp) {
   const client = getTwilioClient();
+  const from = process.env.TWILIO_PHONE_NUMBER;
+
+  if (!from) {
+    throw new Error('Twilio phone number missing. Set TWILIO_PHONE_NUMBER in your environment variables.');
+  }
 
   // Convert to E.164 format for Indian numbers
   const e164Number = `+91${phoneNumber}`;
 
   const message = await client.messages.create({
     body: `Your RationMate OTP is: ${otp}. Valid for 5 minutes. Do not share this with anyone.`,
-    from: process.env.TWILIO_PHONE_NUMBER,
+    from,
     to: e164Number
   });
 

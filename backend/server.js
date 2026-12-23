@@ -63,20 +63,29 @@ const otpLimiter = rateLimit({
   message: { success: false, message: 'Too many OTP requests. Please wait 10 minutes before trying again.' }
 });
 
-// Connect to MongoDB
-if (!process.env.MONGODB_URI) {
-  console.error('❌ MONGODB_URI is not set in environment variables');
-} else {
-  mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 })
-    .then(() => {
-      console.log('✅ Connected to MongoDB');
-      createDefaultShops(); // Create sample shops
-    })
-    .catch(err => {
-      console.error('❌ MongoDB connection error:', err.message);
-      console.log('Verify your MONGODB_URI, Atlas cluster status (not paused/deleted), and Network Access allowlist.');
+// Mongoose reconnects after an established connection drops, but an
+// initial selection failure needs a new connect() call.
+async function connectDatabase(delay = 5000) {
+  if (!process.env.MONGODB_URI) {
+    console.error('MONGODB_URI is missing. Set it in Render and restart.');
+    return;
+  }
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, {
+      serverSelectionTimeoutMS: 10000,
+      family: 4
     });
+  } catch (error) {
+    // Avoid printing credentials or the connection string in Render logs.
+    console.error('MongoDB connection failed', error.name, error.code || error.cause?.code,
+      'Retrying in', delay / 1000, 'seconds');
+    setTimeout(() => connectDatabase(Math.min(delay * 2, 60000)), delay);
+    return;
+  }
+  console.log('Connected to MongoDB');
+  await createDefaultShops();
 }
+connectDatabase();
 
 mongoose.connection.on('disconnected', () => {
   console.warn('⚠️  MongoDB disconnected');
